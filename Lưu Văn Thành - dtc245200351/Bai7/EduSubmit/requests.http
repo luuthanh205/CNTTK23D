@@ -1,0 +1,26 @@
+@baseUrl = http://localhost:5200
+
+### Ca 1..4
+POST {{baseUrl}}/submissions
+Content-Type: application/json
+
+{
+  "submissionId": "SUB-0351-001",
+  "studentCode": "dtc245200351",
+  "exerciseCode": "BAI7-01",
+  "code": "Console.WriteLine(1);"
+}
+
+### Ca 5 (chụp B6 sau khi chạy)
+POST {{baseUrl}}/submissions
+Content-Type: application/json
+
+{
+  "submissionId": "SUB-0351-005",
+  "studentCode": "dtc245200351",
+  "exerciseCode": "BAI7-05",
+  "code": "Console.WriteLine(5);"
+}
+
+### Kiểm tra kết quả ca 5 (200, Graded)
+GET {{baseUrl}}/submissions/SUB-0351-005
